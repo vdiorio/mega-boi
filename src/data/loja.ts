@@ -17,13 +17,13 @@ export const loja = {
   endereco: {
     rua: 'Av. Tenente Marques',
     numero: '[NÚMERO]',
-    bairro: '[BAIRRO]',
+    bairro: 'Bela Vista',
     cidade: 'Cajamar',
     uf: 'SP',
-    cep: '[CEP]',
+    cep: '07750-000',
   },
-  // Pegar no Google Maps (botão direito no pino da loja).
-  geo: { lat: '[LATITUDE]', lng: '[LONGITUDE]' },
+  // Bairro, CEP e coordenadas vieram do pino do antigo "Mercadão de Carne Marquesa" no Google Maps: confirmar.
+  geo: { lat: '-23.4087285', lng: '-46.8491719' },
   // Depois de criar o Perfil da Empresa no Google, colar aqui o link de "Compartilhar".
   mapsUrl: '[LINK DO GOOGLE MAPS]',
 
