@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-papel: #fffaf0;
+  --color-tinta: #1c1412;
+  --color-vermelho: #d8121b;
+  --color-vermelho-escuro: #a50c14;
+  --color-amarelo: #ffd60a;
+  --color-whats: #128c4a;
+
+  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 3px;
+}
+
+/* Faixa listrada de toldo de mercadão */
+.toldo {
+  background: repeating-linear-gradient(90deg, var(--color-vermelho) 0 28px, #fff 28px 56px);
+  height: 14px;
+}
+
+/* Raios atrás do nome, como em encarte */
+.raios {
+  background:
+    radial-gradient(circle at 50% 120%, rgb(255 214 10 / 0.22), transparent 60%),
+    repeating-conic-gradient(from 0deg at 50% 120%, rgb(255 255 255 / 0.07) 0 6deg, transparent 6deg 12deg),
+    var(--color-vermelho);
+}
+
+/* Sombra dura de cartaz */
+.cartaz {
+  box-shadow: 5px 5px 0 var(--color-tinta);
+}
+
+.linha-preco {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.linha-preco::before {
+  content: '';
+  order: 1;
+  flex: 1;
+  border-bottom: 2px dotted currentColor;
+  opacity: 0.3;
+  transform: translateY(-0.25em);
+}
+.linha-preco > :last-child {
+  order: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

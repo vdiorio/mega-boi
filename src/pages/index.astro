@@ -1,0 +1,391 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
+import { existsSync } from 'node:fs';
+import { loja, faq, linkWhats, linkMapa, enderecoCompleto, pendente } from '../data/loja';
+import { ofertas, kits, tabela, reais, precoTexto } from '../data/precos';
+import { schemaLoja, schemaFaq } from '../data/schema';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const site = new URL(base, Astro.site).toString();
+const previa = import.meta.env.PUBLIC_PREVIA === '1';
+const titulo = `${loja.nome} | Casa de carnes e açougue em Cajamar, SP`;
+const descricao = `${loja.nome}: casa de carnes na Av. Tenente Marques, em Cajamar. Ofertas da semana, kits e tabela de preços. Peça pelo WhatsApp e retire na loja ou receba em casa.`;
+const faqSchema = schemaFaq();
+const temFoto = existsSync('public/fotos/topo.jpg');
+const pedir = (nome: string) => linkWhats(`Olá! Quero pedir ${nome.toLowerCase()} na Mega Boi.`);
+
+const passos = [
+  { titulo: 'Chame no WhatsApp', texto: 'Toque em qualquer corte da tabela ou no botão de pedido.' },
+  { titulo: 'Diga o corte e o peso', texto: 'Se quiser bife, moído ou peça inteira, é só avisar.' },
+  { titulo: 'Retire ou receba', texto: 'Busque na loja ou combine a entrega no seu endereço.' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={site} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="theme-color" content="#d8121b" />
+    <meta name="robots" content={previa ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={loja.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={site} />
+    <meta property="og:image" content={`${site}og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Cajamar" />
+
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <link rel="alternate" type="text/plain" href={`${base}llms.txt`} title="Resumo para assistentes de IA" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaLoja(site))} />
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  </head>
+
+  <body class="pb-24 md:pb-0">
+    <a href="#ofertas" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2">
+      Pular para as ofertas
+    </a>
+
+    <!-- Topo -->
+    <div class="raios text-white">
+      <header class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 pt-4 md:px-8">
+        <p class="font-semibold">{loja.tipo} em Cajamar, SP</p>
+        <nav aria-label="Seções" class="hidden gap-7 font-semibold md:flex">
+          <a href="#ofertas" class="hover:text-amarelo">Ofertas</a>
+          <a href="#kits" class="hover:text-amarelo">Kits</a>
+          <a href="#tabela" class="hover:text-amarelo">Preços</a>
+          <a href="#entrega" class="hover:text-amarelo">Entrega</a>
+          <a href="#onde" class="hover:text-amarelo">Onde fica</a>
+        </nav>
+      </header>
+
+      <section class:list={['mx-auto grid max-w-6xl gap-8 px-5 pb-12 pt-8 md:px-8 md:pb-16 md:pt-12', temFoto && 'md:grid-cols-[1.1fr_1fr] md:items-center']}>
+        <div class:list={[!temFoto && 'text-center']}>
+          {
+            loja.inauguracao && (
+              <p class="bg-amarelo text-tinta cartaz inline-block -rotate-2 px-4 py-2 text-base font-bold md:text-lg">
+                <time datetime={loja.inauguracao.data}>{loja.inauguracao.texto}</time>
+              </p>
+            )
+          }
+          <h1 class="font-display mt-5 text-[26vw] leading-[0.85] uppercase [text-shadow:6px_6px_0_var(--color-tinta)] md:text-[clamp(8rem,15vw,13rem)]">
+            Mega Boi
+          </h1>
+          <p class:list={['mt-6 text-xl leading-snug font-semibold md:text-2xl', !temFoto && 'mx-auto', 'max-w-[32ch]']}>
+            Carne fresca com preço de mercadão, na Av. Tenente Marques. Peça pelo WhatsApp e retire na loja ou receba em casa.
+          </p>
+          <div class:list={['mt-7 flex flex-col gap-3 sm:flex-row', !temFoto && 'sm:justify-center']}>
+            <a href={linkWhats()} class="bg-whats cartaz rounded-md px-7 py-4 text-center text-lg font-bold text-white hover:brightness-110">
+              Pedir no WhatsApp
+            </a>
+            <a href="#ofertas" class="bg-amarelo text-tinta cartaz rounded-md px-7 py-4 text-center text-lg font-bold hover:brightness-105">
+              Ver ofertas da semana
+            </a>
+          </div>
+        </div>
+        {
+          temFoto && (
+            <img
+              src={`${base}fotos/topo.jpg`}
+              alt="Balcão de carnes da Mega Boi"
+              width="1200"
+              height="900"
+              fetchpriority="high"
+              class="cartaz aspect-[4/3] w-full rotate-1 rounded-md border-4 border-white object-cover"
+            />
+          )
+        }
+      </section>
+    </div>
+    <div class="toldo" aria-hidden="true"></div>
+
+    <main>
+      <!-- Ofertas -->
+      <section id="ofertas" class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <h2 class="font-display text-vermelho text-5xl leading-none uppercase md:text-7xl">Ofertas da semana</h2>
+          <p class="max-w-[36ch] text-lg">Toque na oferta para pedir pelo WhatsApp. Válido enquanto durar o estoque.</p>
+        </div>
+
+        <ul class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {
+            ofertas.map((o, i) => (
+              <li>
+                <a
+                  href={pedir(o.produto)}
+                  class:list={['bg-amarelo cartaz border-tinta flex h-full flex-col rounded-md border-2 p-4 hover:-translate-y-1 md:p-5', i % 2 ? 'rotate-1' : '-rotate-1']}
+                >
+                  <h3 class="font-display text-2xl leading-tight uppercase md:text-3xl">{o.produto}</h3>
+                  <p class="text-vermelho font-display mt-2 flex items-start leading-none" data-preco={o.slug} data-estilo="cartaz">
+                    <span class="mt-1 mr-1 text-lg md:text-xl">R$</span>
+                    <span class="text-6xl md:text-7xl">{o.preco === null ? '00' : Math.floor(o.preco)}</span>
+                    <span class="mt-1 text-2xl md:text-3xl">,{o.preco === null ? '00' : reais(o.preco).split(',')[1]}</span>
+                  </p>
+                  <p class="mt-1 mb-3 font-bold">
+                    por {o.unidade} <span class="sr-only">de {o.produto}</span>
+                  </p>
+                  <p class="bg-tinta mt-auto rounded-sm px-2 py-1.5 text-center text-sm font-bold text-white md:text-base">Pedir</p>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Kits -->
+      {
+        kits.length > 0 && (
+          <section id="kits" class="bg-tinta text-white">
+            <div class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
+              <h2 class="font-display text-amarelo text-5xl leading-none uppercase md:text-7xl">Kits prontos</h2>
+              <p class="mt-3 max-w-[48ch] text-lg text-white/85">Preço fechado, já separado. É pedir e buscar, ou receber em casa.</p>
+              <ul class="mt-8 grid gap-5 md:grid-cols-3">
+                {kits.map((k) => (
+                  <li class="text-tinta flex flex-col rounded-md bg-white p-6">
+                    <h3 class="font-display text-3xl uppercase">{k.produto}</h3>
+                    <p class="mt-2 flex-1 text-lg">{k.obs}</p>
+                    <p class="text-vermelho font-display mt-4 text-4xl" data-preco={k.slug} data-estilo="linha">
+                      {k.preco === null ? 'R$ 00,00' : `R$ ${reais(k.preco)}`}
+                    </p>
+                    <a href={pedir(k.produto)} class="bg-whats mt-4 rounded-md px-5 py-3.5 text-center text-lg font-bold text-white hover:brightness-110">
+                      Pedir este kit
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- Tabela -->
+      <section id="tabela" class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <h2 class="font-display text-5xl leading-none uppercase md:text-7xl">Tabela de preços</h2>
+          <p class="max-w-[36ch] text-lg">A gente corta do jeito que você pedir: bife, moído, tira ou peça inteira.</p>
+        </div>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          {
+            tabela.map((grupo) => (
+              <div class="border-tinta rounded-md border-2 bg-white">
+                <h3 class="font-display bg-vermelho px-5 py-3 text-3xl text-white uppercase">{grupo.categoria}</h3>
+                <ul class="px-5 py-3">
+                  {grupo.itens.map((c) => (
+                    <li>
+                      <a href={pedir(c.produto)} class="linha-preco hover:text-vermelho py-2 text-lg">
+                        <span class="font-semibold">
+                          {c.produto}
+                          {c.oferta && <span class="bg-amarelo ml-2 rounded-sm px-1.5 py-0.5 text-sm font-bold">oferta</span>}
+                        </span>
+                        <span class="font-bold" data-preco={c.slug} data-estilo="tabela" data-unidade={c.unidade}>
+                          {precoTexto(c)}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Como pedir + entrega -->
+      <section id="entrega" class="bg-vermelho text-white">
+        <div class="mx-auto grid max-w-6xl gap-12 px-5 py-14 md:grid-cols-2 md:px-8 md:py-20">
+          <div>
+            <h2 class="font-display text-5xl leading-none uppercase md:text-7xl">Como pedir</h2>
+            <ol class="mt-8 space-y-6">
+              {
+                passos.map((p, i) => (
+                  <li class="flex items-start gap-5">
+                    <span class="font-display bg-amarelo text-tinta flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-3xl" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 class="text-2xl font-bold">{p.titulo}</h3>
+                      <p class="mt-1 text-lg text-white/90">{p.texto}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+
+          <div class="bg-amarelo text-tinta cartaz border-tinta self-start rounded-md border-2 p-6 md:p-8">
+            <h2 class="font-display text-4xl uppercase md:text-5xl">Entrega em Cajamar</h2>
+            <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 text-lg">
+              <div>
+                <dt class="text-base">Onde entregamos</dt>
+                <dd class="font-bold">{loja.entrega.area}</dd>
+              </div>
+              <div>
+                <dt class="text-base">Taxa</dt>
+                <dd class="font-bold">{loja.entrega.taxa}</dd>
+              </div>
+              <div>
+                <dt class="text-base">Pedido mínimo</dt>
+                <dd class="font-bold">{loja.entrega.pedidoMinimo}</dd>
+              </div>
+              <div>
+                <dt class="text-base">Pagamento</dt>
+                <dd class="font-bold">{loja.pagamento}</dd>
+              </div>
+            </dl>
+            <a href={linkWhats('Olá! Quero fazer um pedido com entrega na Mega Boi.')} class="bg-whats mt-6 block rounded-md px-6 py-4 text-center text-lg font-bold text-white hover:brightness-110">
+              Pedir com entrega
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Onde fica -->
+      <section id="onde" class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
+        <h2 class="font-display text-5xl leading-none uppercase md:text-7xl">Onde fica</h2>
+        <div class="mt-8 grid gap-10 md:grid-cols-2">
+          <address class="text-xl leading-relaxed not-italic">
+            <p class="font-display text-vermelho text-3xl uppercase">{loja.endereco.rua}, {loja.endereco.numero}</p>
+            <p class="mt-1">{loja.endereco.bairro}, {loja.endereco.cidade}, {loja.endereco.uf}</p>
+            <p>CEP {loja.endereco.cep}</p>
+            <p class="mt-4">
+              WhatsApp: <a href={linkWhats()} class="font-bold underline underline-offset-4">{loja.telefoneExibicao}</a>
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href={linkMapa} class="bg-tinta rounded-md px-6 py-3.5 text-lg font-bold text-white hover:bg-black">Abrir no Google Maps</a>
+              {
+                !pendente(loja.avaliarUrl) && (
+                  <a href={loja.avaliarUrl} class="border-tinta rounded-md border-2 px-6 py-3.5 text-lg font-bold hover:bg-white">
+                    Avaliar no Google
+                  </a>
+                )
+              }
+            </div>
+          </address>
+
+          <div>
+            <h3 class="font-display text-3xl uppercase">Horário</h3>
+            <ul class="mt-3 text-lg">
+              {
+                loja.horarios.map((h) => (
+                  <li class="linha-preco py-2">
+                    <span>{h.dias}</span>
+                    <span class="font-bold">
+                      {h.abre} às {h.fecha}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dúvidas -->
+      <section id="duvidas" class="border-tinta/15 border-t bg-white">
+        <div class="mx-auto max-w-3xl px-5 py-14 md:px-8 md:py-20">
+          <h2 class="font-display text-5xl leading-none uppercase md:text-7xl">Dúvidas</h2>
+          <div class="divide-tinta/15 mt-8 divide-y-2">
+            {
+              faq.map((f) => (
+                <details class="group py-4">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-bold">
+                    {f.pergunta}
+                    <span class="text-vermelho text-3xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">
+                      +
+                    </span>
+                  </summary>
+                  <p class="mt-3 max-w-[60ch] text-lg">{f.resposta}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toldo" aria-hidden="true"></div>
+    <footer class="bg-tinta text-white">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-end md:justify-between md:px-8">
+        <div>
+          <p class="font-display text-amarelo text-5xl uppercase">{loja.nome}</p>
+          <p class="mt-2 max-w-[40ch] text-white/85">{loja.tipo} em Cajamar, SP. {enderecoCompleto}.</p>
+        </div>
+        <ul class="flex gap-6 font-semibold">
+          {
+            !pendente(loja.redes.instagram) && (
+              <li>
+                <a href={loja.redes.instagram} class="underline underline-offset-4">Instagram</a>
+              </li>
+            )
+          }
+          {
+            !pendente(loja.redes.facebook) && (
+              <li>
+                <a href={loja.redes.facebook} class="underline underline-offset-4">Facebook</a>
+              </li>
+            )
+          }
+          <li>
+            <a href={linkWhats()} class="underline underline-offset-4">WhatsApp</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Botão fixo no celular -->
+    <div class="border-tinta/15 fixed inset-x-0 bottom-0 z-40 border-t bg-white/95 p-3 backdrop-blur md:hidden">
+      <a href={linkWhats()} class="bg-whats block rounded-md px-6 py-4 text-center text-lg font-bold text-white">Pedir no WhatsApp</a>
+    </div>
+
+    {
+      loja.planilhaCsvUrl && (
+        <script is:inline define:vars={{ url: loja.planilhaCsvUrl }}>
+          // Atualiza os preços direto da planilha, sem precisar publicar o site de novo.
+          // Produto novo ou removido só aparece no próximo build.
+          (async () => {
+            try {
+              const r = await fetch(url, { cache: 'no-store' });
+              if (!r.ok) return;
+              const linhas = (await r.text()).split(/\r?\n/).map((l) => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"').trim()));
+              const sl = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+              const cab = linhas[0].map(sl);
+              const iP = cab.indexOf('produto'), iV = cab.indexOf('preco');
+              if (iP < 0 || iV < 0) return;
+              for (const l of linhas.slice(1)) {
+                const n = parseFloat((l[iV] || '').replace(/[^\d.,]/g, '').replace(/\.(?=\d{3})/g, '').replace(',', '.'));
+                if (!(n > 0)) continue;
+                const [int, cent] = n.toFixed(2).split('.');
+                document.querySelectorAll(`[data-preco="${sl(l[iP] || '')}"]`).forEach((el) => {
+                  if (el.dataset.estilo === 'cartaz') {
+                    el.children[1].textContent = int;
+                    el.children[2].textContent = ',' + cent;
+                  } else if (el.dataset.estilo === 'tabela') {
+                    el.textContent = `R$ ${int},${cent}/${el.dataset.unidade}`;
+                  } else {
+                    el.textContent = `R$ ${int},${cent}`;
+                  }
+                });
+              }
+            } catch {}
+          })();
+        </script>
+      )
+    }
+  </body>
+</html>

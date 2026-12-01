@@ -1,0 +1,27 @@
+categoria,produto,preco,unidade,oferta,obs
+Bovinos,Picanha,,kg,sim,
+Bovinos,Alcatra,,kg,sim,
+Bovinos,Contrafilé,,kg,,
+Bovinos,Maminha,,kg,,
+Bovinos,Fraldinha,,kg,,
+Bovinos,Costela,,kg,sim,
+Bovinos,Cupim,,kg,,
+Bovinos,Patinho,,kg,,
+Bovinos,Coxão mole,,kg,,
+Bovinos,Acém,,kg,,
+Bovinos,Carne moída,,kg,sim,
+Suínos,Costelinha,,kg,,
+Suínos,Lombo,,kg,,
+Suínos,Pernil,,kg,,
+Suínos,Bisteca,,kg,sim,
+Suínos,Linguiça toscana,,kg,sim,
+Aves,Coxa e sobrecoxa,,kg,sim,
+Aves,Peito de frango,,kg,sim,
+Aves,Asa,,kg,,
+Aves,Coração,,kg,,
+Para o churrasco,Linguiça cuiabana,,kg,,
+Para o churrasco,Pão de alho,,un,,
+Para o churrasco,Carvão,,saco,,
+Kits,Kit churrasco,,kit,,[ITENS DO KIT]
+Kits,Kit mistura da semana,,kit,,[ITENS DO KIT]
+Kits,Kit dia a dia,,kit,,[ITENS DO KIT]
